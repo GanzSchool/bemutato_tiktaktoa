@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Memóriajáték</title>
+  <style>
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+      --color-bg-1: rgba(59, 130, 246, 0.08);
+      --color-bg-2: rgba(245, 158, 11, 0.08);
+      --color-bg-3: rgba(34, 197, 94, 0.08);
+      --color-bg-4: rgba(239, 68, 68, 0.08);
+      --color-bg-5: rgba(147, 51, 234, 0.08);
+      --color-bg-6: rgba(249, 115, 22, 0.08);
+      --color-bg-7: rgba(236, 72, 153, 0.08);
+      --color-bg-8: rgba(6, 182, 212, 0.08);
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+      --color-success-rgb: 33, 128, 141;
+      --color-error-rgb: 192, 21, 47;
+      --color-warning-rgb: 168, 75, 47;
+      --color-info-rgb: 98, 108, 113;
+      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+      --space-0: 0;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+      --container-sm: 640px;
+      --container-md: 768px;
+      --container-lg: 1024px;
+      --container-xl: 1280px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-gray-400-rgb: 119, 124, 124;
+        --color-teal-300-rgb: 50, 184, 198;
+        --color-gray-300-rgb: 167, 169, 169;
+        --color-gray-200-rgb: 245, 245, 245;
+        --color-bg-1: rgba(29, 78, 216, 0.15);
+        --color-bg-2: rgba(180, 83, 9, 0.15);
+        --color-bg-3: rgba(21, 128, 61, 0.15);
+        --color-bg-4: rgba(185, 28, 28, 0.15);
+        --color-bg-5: rgba(107, 33, 168, 0.15);
+        --color-bg-6: rgba(194, 65, 12, 0.15);
+        --color-bg-7: rgba(190, 24, 93, 0.15);
+        --color-bg-8: rgba(8, 145, 178, 0.15);
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: var(--color-gray-200);
+        --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-primary-active: var(--color-teal-800);
+        --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+        --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+        --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-error: var(--color-red-400);
+        --color-success: var(--color-teal-300);
+        --color-warning: var(--color-orange-400);
+        --color-info: var(--color-gray-300);
+        --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+        --color-btn-primary-text: var(--color-slate-900);
+        --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+        --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+        --color-success-rgb: var(--color-teal-300-rgb);
+        --color-error-rgb: var(--color-red-400-rgb);
+        --color-warning-rgb: var(--color-orange-400-rgb);
+        --color-info-rgb: var(--color-gray-300-rgb);
+      }
+    }
+
+    @font-face {
+      font-family: 'FKGroteskNeue';
+      src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      background-color: var(--color-background);
+      color: var(--color-text);
+      line-height: var(--line-height-normal);
+      padding: var(--space-24);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-container {
+      max-width: 700px;
+      width: 100%;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-lg);
+      padding: var(--space-32);
+    }
+
+    .game-header {
+      text-align: center;
+      margin-bottom: var(--space-32);
+    }
+
+    .game-title {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text);
+      margin-bottom: var(--space-8);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .game-subtitle {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .score-card {
+      flex: 1;
+      max-width: 200px;
+      background: var(--color-bg-5);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-16);
+      text-align: center;
+    }
+
+    .score-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--space-8);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .score-value {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-16);
+      margin-bottom: var(--space-32);
+    }
+
+    .card {
+      aspect-ratio: 1;
+      background: var(--color-primary);
+      border: 2px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-standard);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card:hover:not(.flipped):not(.matched) {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      background: var(--color-primary-hover);
+    }
+
+    .card:active:not(.flipped):not(.matched) {
+      transform: translateY(0);
+    }
+
+    .card.flipped {
+      background: var(--color-surface);
+      border-color: var(--color-primary);
+    }
+
+    .card.matched {
+      background: var(--color-bg-3);
+      border-color: rgba(var(--color-success-rgb), 0.4);
+      cursor: default;
+      animation: matchPulse 0.5s ease;
+    }
+
+    .card.mismatch {
+      animation: shakeMismatch 0.4s ease;
+      border-color: var(--color-error);
+    }
+
+    @keyframes matchPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes shakeMismatch {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .card-front {
+      display: none;
+      color: var(--color-btn-primary-text);
+      font-size: 56px;
+    }
+
+    .card-back {
+      display: flex;
+      color: var(--color-btn-primary-text);
+      font-size: 56px;
+    }
+
+    .card.flipped .card-front {
+      display: flex;
+    }
+
+    .card.flipped .card-back {
+      display: none;
+    }
+
+    .card.matched .card-front {
+      display: flex;
+    }
+
+    .card.matched .card-back {
+      display: none;
+    }
+
+    .game-over {
+      background: var(--color-bg-1);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-32);
+      text-align: center;
+      margin-bottom: var(--space-24);
+    }
+
+    .game-over.hidden {
+      display: none;
+    }
+
+    .game-over-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text);
+      margin-bottom: var(--space-16);
+    }
+
+    .game-over-message {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    .game-over-stats {
+      font-size: var(--font-size-xl);
+      color: var(--color-text);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-24);
+    }
+
+    .replay-button {
+      width: 100%;
+      background: var(--color-primary);
+      color: var(--color-btn-primary-text);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: var(--space-16);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-standard);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .replay-button:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .replay-button:active {
+      background: var(--color-primary-active);
+      transform: translateY(0);
+    }
+
+    .replay-button:focus-visible {
+      outline: var(--focus-outline);
+      box-shadow: var(--focus-ring);
+    }
+
+    @media (max-width: 640px) {
+      .game-container {
+        padding: var(--space-20);
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-8);
+      }
+
+      .card {
+        font-size: 32px;
+      }
+
+      .card-front,
+      .card-back {
+        font-size: 36px;
+      }
+
+      .scoreboard {
+        flex-direction: column;
+        gap: var(--space-12);
+      }
+
+      .score-card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <div class="game-header">
+      <h1 class="game-title">🎮 MEMÓRIAJÁTÉK</h1>
+      <p class="game-subtitle">Találd meg az összes párt!</p>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-card">
+        <div class="score-label">Talált párok</div>
+        <div class="score-value" id="pairsFound">0 / 4</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Mozgások</div>
+        <div class="score-value" id="movesCount">0</div>
+      </div>
+    </div>
+
+    <div class="game-over hidden" id="gameOver">
+      <div class="game-over-title">Gratulálok! 🎉</div>
+      <div class="game-over-message">Az összes párt megtaláltad!</div>
+      <div class="game-over-stats">
+        <span id="finalMoves">0</span> mozgással nyertél!
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <button class="replay-button" onclick="resetGame()">🔄 Újrajátszás</button>
+  </div>
+
+  <script>
+    // Game state - using JavaScript variables for state management
+    let gameState = {
+      cards: [],
+      flippedCards: [],
+      matchedPairs: 0,
+      moves: 0,
+      canFlip: true,
+      gameOver: false
+    };
+
+    // Card data
+    const cardEmojis = [
+      { id: 1, emoji: '🍎', pair: 1 },
+      { id: 2, emoji: '🍌', pair: 2 },
+      { id: 3, emoji: '🍇', pair: 3 },
+      { id: 4, emoji: '🍓', pair: 4 },
+      { id: 5, emoji: '🍎', pair: 1 },
+      { id: 6, emoji: '🍌', pair: 2 },
+      { id: 7, emoji: '🍇', pair: 3 },
+      { id: 8, emoji: '🍓', pair: 4 }
+    ];
+
+    // Shuffle array using Fisher-Yates algorithm
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    // Initialize game
+    function initGame() {
+      gameState.cards = shuffleArray(cardEmojis);
+      gameState.flippedCards = [];
+      gameState.matchedPairs = 0;
+      gameState.moves = 0;
+      gameState.canFlip = true;
+      gameState.gameOver = false;
+
+      renderCards();
+      updateScoreboard();
+      hideGameOver();
+    }
+
+    // Render cards to the grid
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+
+      gameState.cards.forEach((card, index) => {
+        const cardElement = document.createElement('button');
+        cardElement.className = 'card';
+        cardElement.dataset.index = index;
+        cardElement.dataset.pair = card.pair;
+        cardElement.onclick = () => flipCard(index);
+
+        cardElement.innerHTML = `
+          <span class="card-back">🎁</span>
+          <span class="card-front">${card.emoji}</span>
+        `;
+
+        grid.appendChild(cardElement);
+      });
+    }
+
+    // Flip a card
+    function flipCard(index) {
+      if (!gameState.canFlip || gameState.gameOver) return;
+
+      const cardElement = document.querySelector(`[data-index="${index}"]`);
+      
+      // Prevent flipping already flipped or matched cards
+      if (cardElement.classList.contains('flipped') || 
+          cardElement.classList.contains('matched')) {
+        return;
+      }
+
+      // Prevent flipping more than 2 cards
+      if (gameState.flippedCards.length >= 2) {
+        return;
+      }
+
+      // Flip the card
+      cardElement.classList.add('flipped');
+      gameState.flippedCards.push(index);
+
+      // Check if two cards are flipped
+      if (gameState.flippedCards.length === 2) {
+        gameState.moves++;
+        updateScoreboard();
+        gameState.canFlip = false;
+
+        const [firstIndex, secondIndex] = gameState.flippedCards;
+        const firstCard = gameState.cards[firstIndex];
+        const secondCard = gameState.cards[secondIndex];
+
+        if (firstCard.pair === secondCard.pair) {
+          // Match found!
+          setTimeout(() => {
+            markAsMatched(firstIndex, secondIndex);
+            gameState.flippedCards = [];
+            gameState.canFlip = true;
+            gameState.matchedPairs++;
+            updateScoreboard();
+
+            // Check if game is over
+            if (gameState.matchedPairs === 4) {
+              endGame();
+            }
+          }, 500);
+        } else {
+          // No match
+          setTimeout(() => {
+            showMismatch(firstIndex, secondIndex);
+            setTimeout(() => {
+              unflipCards(firstIndex, secondIndex);
+              gameState.flippedCards = [];
+              gameState.canFlip = true;
+            }, 800);
+          }, 500);
+        }
+      }
+    }
+
+    // Mark cards as matched
+    function markAsMatched(index1, index2) {
+      const card1 = document.querySelector(`[data-index="${index1}"]`);
+      const card2 = document.querySelector(`[data-index="${index2}"]`);
+      
+      card1.classList.remove('flipped');
+      card1.classList.add('matched');
+      card2.classList.remove('flipped');
+      card2.classList.add('matched');
+    }
+
+    // Show mismatch animation
+    function showMismatch(index1, index2) {
+      const card1 = document.querySelector(`[data-index="${index1}"]`);
+      const card2 = document.querySelector(`[data-index="${index2}"]`);
+      
+      card1.classList.add('mismatch');
+      card2.classList.add('mismatch');
+    }
+
+    // Unflip cards
+    function unflipCards(index1, index2) {
+      const card1 = document.querySelector(`[data-index="${index1}"]`);
+      const card2 = document.querySelector(`[data-index="${index2}"]`);
+      
+      card1.classList.remove('flipped', 'mismatch');
+      card2.classList.remove('flipped', 'mismatch');
+    }
+
+    // Update scoreboard
+    function updateScoreboard() {
+      document.getElementById('pairsFound').textContent = `${gameState.matchedPairs} / 4`;
+      document.getElementById('movesCount').textContent = gameState.moves;
+    }
+
+    // End game
+    function endGame() {
+      gameState.gameOver = true;
+      document.getElementById('finalMoves').textContent = gameState.moves;
+      
+      setTimeout(() => {
+        document.getElementById('gameOver').classList.remove('hidden');
+      }, 500);
+    }
+
+    // Hide game over screen
+    function hideGameOver() {
+      document.getElementById('gameOver').classList.add('hidden');
+    }
+
+    // Reset game
+    function resetGame() {
+      initGame();
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      initGame();
+    });
+  </script>
+</body>
+</html>
